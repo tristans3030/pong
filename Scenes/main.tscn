@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://ceu771rqxpk0b"]
+
+[ext_resource type="PackedScene" uid="uid://bkadht57160lf" path="res://Scenes/paddle.tscn" id="1_jjgbg"]
+[ext_resource type="PackedScene" uid="uid://dbxxyg6s1idv7" path="res://Scenes/boundaries.tscn" id="2_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://bkgsgplmdrdk4" path="res://Scenes/ball.tscn" id="3_8gbba"]
+
+[node name="Main" type="Node2D" unique_id=1695913691]
+
+[node name="Player1" parent="." unique_id=27780481 groups=["players"] instance=ExtResource("1_jjgbg")]
+position = Vector2(86, 255)
+ai = true
+
+[node name="Player2" parent="." unique_id=1298934899 groups=["players"] instance=ExtResource("1_jjgbg")]
+position = Vector2(1058, 255)
+ai = true
+player_number = 2
+
+[node name="Boundaries" parent="." unique_id=2077895934 instance=ExtResource("2_bo1nx")]
+
+[node name="Ball" parent="." unique_id=1919954696 instance=ExtResource("3_8gbba")]
+position = Vector2(568, 306)
