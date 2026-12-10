@@ -26,7 +26,7 @@ func _physics_process(delta: float) -> void:
 			var collider = collision.get_collider()
 			print("Hit: ", collider.name)
 			if collider.is_in_group("players"):
-				speed *= 1.1
+				speed *= 1.01
 			# Example: Bounce off the surface normal
 			direction = direction.bounce(collision.get_normal())
 
