@@ -8,6 +8,7 @@ extends Node2D
 @onready var player1_start_position = player1.position
 @onready var player2_start_position = player2.position
 @onready var ball_start_speed = ball.speed
+@onready var scoreboard = get_tree().root.get_node("Main/ScoreBoard")
 
 func start_game() -> void:
 	menu.visible = false
@@ -27,4 +28,6 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	if scoreboard.player1_score >= 10 or scoreboard.player2_score >= 10:
+		get_tree().reload_current_scene()
+		
