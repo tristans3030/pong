@@ -8,6 +8,9 @@
 [ext_resource type="AudioStream" uid="uid://bkepqoqqmffu" path="res://Assets/Sounds/score.wav" id="6_21xkr"]
 [ext_resource type="PackedScene" uid="uid://s7wgnbiqw150" path="res://main_menu.tscn" id="7_6bp64"]
 [ext_resource type="Texture2D" uid="uid://88qwr73vslmj" path="res://Assets/Images/background.png" id="8_344ge"]
+[ext_resource type="Script" uid="uid://ci6kttwk2hury" path="res://Scripts/score_board.gd" id="9_hptm8"]
+[ext_resource type="FontFile" uid="uid://c64rk7h1vvwy6" path="res://Assets/Fonts/pong-score.otf" id="9_ynf5e"]
+[ext_resource type="PackedScene" uid="uid://c4oogm42ah64q" path="res://pause_menu.tscn" id="11_d1ilt"]
 
 [node name="Main" type="Node2D" unique_id=1695913691]
 script = ExtResource("1_jjvhh")
@@ -36,6 +39,41 @@ volume_db = 2.815
 stream = ExtResource("6_21xkr")
 volume_db = 6.741
 
+[node name="ScoreBoard" type="CanvasLayer" parent="." unique_id=751620671]
+script = ExtResource("9_hptm8")
+
+[node name="Control" type="Control" parent="ScoreBoard" unique_id=275604692]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ScoreBoard/Control" unique_id=410279593]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -94.5
+offset_top = 39.0
+offset_right = 94.5
+offset_bottom = 109.0
+grow_horizontal = 2
+theme_override_constants/separation = 49
+
+[node name="Player1" type="Label" parent="ScoreBoard/Control/HBoxContainer" unique_id=638318247]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("9_ynf5e")
+theme_override_font_sizes/font_size = 70
+text = "0"
+
+[node name="Player2" type="Label" parent="ScoreBoard/Control/HBoxContainer" unique_id=858677786]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("9_ynf5e")
+theme_override_font_sizes/font_size = 70
+text = "0"
+
 [node name="Menu" type="CanvasLayer" parent="." unique_id=2030746975]
 
 [node name="MainMenu" parent="Menu" unique_id=1856944853 instance=ExtResource("7_6bp64")]
@@ -45,3 +83,8 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 size_flags_horizontal = 4
+
+[node name="PauseMenu" type="CanvasLayer" parent="." unique_id=1731687978]
+
+[node name="PauseMenu" parent="PauseMenu" unique_id=948609804 instance=ExtResource("11_d1ilt")]
+visible = false
