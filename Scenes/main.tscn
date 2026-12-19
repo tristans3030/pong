@@ -6,9 +6,15 @@
 [ext_resource type="PackedScene" uid="uid://bkgsgplmdrdk4" path="res://Scenes/ball.tscn" id="3_8gbba"]
 [ext_resource type="AudioStream" uid="uid://b4nhohfyyvjmq" path="res://Assets/Sounds/bounce.wav" id="5_kry3j"]
 [ext_resource type="AudioStream" uid="uid://bkepqoqqmffu" path="res://Assets/Sounds/score.wav" id="6_21xkr"]
+[ext_resource type="PackedScene" uid="uid://s7wgnbiqw150" path="res://main_menu.tscn" id="7_6bp64"]
+[ext_resource type="Texture2D" uid="uid://88qwr73vslmj" path="res://Assets/Images/background.png" id="8_344ge"]
 
 [node name="Main" type="Node2D" unique_id=1695913691]
 script = ExtResource("1_jjvhh")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1507019313]
+position = Vector2(576, 324)
+texture = ExtResource("8_344ge")
 
 [node name="Player1" parent="." unique_id=27780481 groups=["players"] instance=ExtResource("1_jjgbg")]
 position = Vector2(86, 255)
@@ -28,3 +34,14 @@ volume_db = 2.815
 
 [node name="Player-Score" type="AudioStreamPlayer2D" parent="." unique_id=1430775461]
 stream = ExtResource("6_21xkr")
+volume_db = 6.741
+
+[node name="Menu" type="CanvasLayer" parent="." unique_id=2030746975]
+
+[node name="MainMenu" parent="Menu" unique_id=1856944853 instance=ExtResource("7_6bp64")]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+size_flags_horizontal = 4

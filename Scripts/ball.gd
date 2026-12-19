@@ -5,12 +5,13 @@ extends CharacterBody2D
 @export var paused: bool = true
 @onready var bounce_sound = get_tree().root.get_node("Main/Ball-Bounce")
 @onready var score_sound = get_tree().root.get_node("Main/Player-Score")
+@onready var main = get_tree().root.get_node("Main")
 
 var direction: Vector2
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	start_ball()
+	paused = true
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -22,9 +23,10 @@ func _physics_process(delta: float) -> void:
 		var collision = move_and_collide(direction * speed * delta)
 		
 		if position.x < -50 or position.x > 1200:
-			
-			get_tree().call_deferred("reload_current_scene")
+			paused = true
 			score_sound.play()
+			await score_sound.finished
+			main.reset_round()
 
 		if collision:
 			var collider = collision.get_collider()
