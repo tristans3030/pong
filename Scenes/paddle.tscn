@@ -9,9 +9,11 @@ size = Vector2(16, 123)
 script = ExtResource("1_nxw3c")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=2061822726]
-offset_right = 16.0
-offset_bottom = 123.0
+offset_left = -8.0
+offset_top = -61.0
+offset_right = 8.0
+offset_bottom = 62.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1346006415]
-position = Vector2(8, 61.5)
+position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_krcey")

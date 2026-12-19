@@ -3,6 +3,8 @@ extends CharacterBody2D
 
 @export var speed: float = 300.0
 @export var paused: bool = true
+@onready var bounce_sound = get_tree().root.get_node("Main/Ball-Bounce")
+@onready var score_sound = get_tree().root.get_node("Main/Player-Score")
 
 var direction: Vector2
 
@@ -20,7 +22,9 @@ func _physics_process(delta: float) -> void:
 		var collision = move_and_collide(direction * speed * delta)
 		
 		if position.x < -50 or position.x > 1200:
+			
 			get_tree().call_deferred("reload_current_scene")
+			score_sound.play()
 
 		if collision:
 			var collider = collision.get_collider()
@@ -29,6 +33,7 @@ func _physics_process(delta: float) -> void:
 				speed *= 1.01
 			# Example: Bounce off the surface normal
 			direction = direction.bounce(collision.get_normal())
+			bounce_sound.play()
 
 func start_ball() -> void:
 	var horizontal = [-1.0, 1.0].pick_random()

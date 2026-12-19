@@ -1,21 +1,30 @@
 [gd_scene format=3 uid="uid://ceu771rqxpk0b"]
 
 [ext_resource type="PackedScene" uid="uid://bkadht57160lf" path="res://Scenes/paddle.tscn" id="1_jjgbg"]
+[ext_resource type="Script" uid="uid://jrjectm2vb7w" path="res://Scripts/main.gd" id="1_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://dbxxyg6s1idv7" path="res://Scenes/boundaries.tscn" id="2_bo1nx"]
 [ext_resource type="PackedScene" uid="uid://bkgsgplmdrdk4" path="res://Scenes/ball.tscn" id="3_8gbba"]
+[ext_resource type="AudioStream" uid="uid://b4nhohfyyvjmq" path="res://Assets/Sounds/bounce.wav" id="5_kry3j"]
+[ext_resource type="AudioStream" uid="uid://bkepqoqqmffu" path="res://Assets/Sounds/score.wav" id="6_21xkr"]
 
 [node name="Main" type="Node2D" unique_id=1695913691]
+script = ExtResource("1_jjvhh")
 
 [node name="Player1" parent="." unique_id=27780481 groups=["players"] instance=ExtResource("1_jjgbg")]
 position = Vector2(86, 255)
-ai = true
 
 [node name="Player2" parent="." unique_id=1298934899 groups=["players"] instance=ExtResource("1_jjgbg")]
 position = Vector2(1058, 255)
-ai = true
 player_number = 2
 
 [node name="Boundaries" parent="." unique_id=2077895934 instance=ExtResource("2_bo1nx")]
 
 [node name="Ball" parent="." unique_id=1919954696 instance=ExtResource("3_8gbba")]
 position = Vector2(568, 306)
+
+[node name="Ball-Bounce" type="AudioStreamPlayer2D" parent="." unique_id=1702750298]
+stream = ExtResource("5_kry3j")
+volume_db = 2.815
+
+[node name="Player-Score" type="AudioStreamPlayer2D" parent="." unique_id=1430775461]
+stream = ExtResource("6_21xkr")
