@@ -28,6 +28,8 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if scoreboard.player1_score >= 10 or scoreboard.player2_score >= 10:
-		get_tree().reload_current_scene()
-		
+	
+	if scoreboard.player1_score >= 10:
+		get_tree().root.get_node("Main/GameOverMenu/GameOverMenu").game_over(1)
+	elif scoreboard.player2_score >= 10:
+		get_tree().root.get_node("Main/GameOverMenu/GameOverMenu").game_over(2)

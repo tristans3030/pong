@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://ci6kttwk2hury" path="res://Scripts/score_board.gd" id="9_hptm8"]
 [ext_resource type="FontFile" uid="uid://c64rk7h1vvwy6" path="res://Assets/Fonts/pong-score.otf" id="9_ynf5e"]
 [ext_resource type="PackedScene" uid="uid://c4oogm42ah64q" path="res://pause_menu.tscn" id="11_d1ilt"]
+[ext_resource type="PackedScene" uid="uid://c47blel66bpxk" path="res://Scenes/game_over_menu.tscn" id="12_6iyac"]
 
 [node name="Main" type="Node2D" unique_id=1695913691]
 script = ExtResource("1_jjvhh")
@@ -87,4 +88,9 @@ size_flags_horizontal = 4
 [node name="PauseMenu" type="CanvasLayer" parent="." unique_id=1731687978]
 
 [node name="PauseMenu" parent="PauseMenu" unique_id=948609804 instance=ExtResource("11_d1ilt")]
+visible = false
+
+[node name="GameOverMenu" type="CanvasLayer" parent="." unique_id=1063321150]
+
+[node name="GameOverMenu" parent="GameOverMenu" unique_id=311429702 instance=ExtResource("12_6iyac")]
 visible = false
