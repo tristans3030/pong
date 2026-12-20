@@ -15,16 +15,12 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
 	if not ai:
-		if Input.is_action_pressed("player" + str(player_number) + " up"):
-			# Move as long as the key/button is pressed.
-			position.y -= speed * delta
-		if Input.is_action_pressed("player" + str(player_number) + " down"):
-			# Move as long as the key/button is pressed.
-			position.y += speed * delta
-
-		move_and_slide()
+		velocity.y = Input.get_axis(
+			"player" + str(player_number) + " up",
+			"player" + str(player_number) + " down"
+		) * speed
 	else:
-		position.y = move_toward(position.y, ball.position.y, speed * delta)
+		velocity.y = clampf((ball.position.y - position.y) / delta, -speed, speed)
 
-		move_and_slide()
+	move_and_collide(Vector2(0, velocity.y * delta))
 		

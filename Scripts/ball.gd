@@ -39,8 +39,17 @@ func _physics_process(delta: float) -> void:
 			if collider.is_in_group("players") and speed < 1000:
 				speed *= speed_multiplier
 				print("Speed increased to: ", speed)
-			# Example: Bounce off the surface normal
 			direction = direction.bounce(collision.get_normal())
+			if collider.is_in_group("players"):
+				var horizontal_sign = signf(position.x - collider.position.x)
+				if absf(position.x - collider.position.x) < 1.0:
+					horizontal_sign = 1.0 if collider.player_number == 1 else -1.0
+				if absf(collision.get_normal().y) > 0.7:
+					# Escape horizontally when a paddle end pins the ball against a wall.
+					direction = Vector2(horizontal_sign, 0)
+				else:
+					direction.x = horizontal_sign * maxf(absf(direction.x), 0.5)
+					direction = direction.normalized()
 			bounce_sound.play()
 
 func start_ball() -> void:
