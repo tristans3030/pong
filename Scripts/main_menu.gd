@@ -17,6 +17,9 @@ func _on_start_button_pressed() -> void:
 	elif player_settings == 1:
 		main.get_node("Player2").ai = false
 		main.get_node("Player1").ai = false
+	elif player_settings == 2:
+		main.get_node("Player2").ai = true
+		main.get_node("Player1").ai = true
 
 	main.start_game()
 	
